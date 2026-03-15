@@ -10,7 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@xyflow/react": "^12.10.1",
     "d3": "^7.9.0",
+    "d3-path": "^3.1.0",
+    "d3-shape": "^3.2.0",
     "framer-motion": "^12.36.0",
     "lucide-react": "^0.577.0",
     "papaparse": "^5.5.3",

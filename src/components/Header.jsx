@@ -1,14 +1,7 @@
-import React, { useState } from 'react';
-import { Shield, Activity, Search, Bell, Database, FileText } from 'lucide-react';
+import React from 'react';
+import { Shield, Sparkles, Zap } from 'lucide-react';
 
-const Header = ({ onSearch, onShowLogs, freezeCount }) => {
-  const [searchTerm, setSearchTerm] = useState('');
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter' && onSearch) {
-      onSearch(searchTerm);
-    }
-  };
+const Header = ({ onExecuteScan, isScanning, onCourtOrderToggle, isCourtOrderActive }) => {
   return (
     <header className="glass" style={{
       height: '64px',
@@ -37,77 +30,35 @@ const Header = ({ onSearch, onShowLogs, freezeCount }) => {
         </div>
       </div>
 
-      <div style={{ 
-        display: 'flex', 
-        alignItems: 'center', 
-        gap: '24px',
-        flex: 1, 
-        justifyContent: 'center',
-        maxWidth: '500px'
-      }}>
-        <div className="glass" style={{ 
-          display: 'flex', 
-          alignItems: 'center', 
-          padding: '8px 16px', 
-          width: '100%',
-          gap: '8px',
-          background: 'rgba(255,255,255,0.05)'
-        }}>
-          <Search size={18} color="var(--text-muted)" />
-          <input 
-            type="text" 
-            placeholder="Search accounts, entities, or TXIDs..." 
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            onKeyDown={handleKeyDown}
-            style={{ 
-              background: 'transparent', 
-              border: 'none', 
-              color: 'var(--text-primary)', 
-              width: '100%',
-              outline: 'none'
-            }} 
-          />
-        </div>
-      </div>
-
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        <button className="btn" onClick={onShowLogs} style={{ borderColor: 'var(--border)' }}>
-          <FileText size={18} color="var(--text-secondary)" />
-          <span>Audit Logs</span>
-          {freezeCount > 0 && (
-            <span style={{ 
-              background: 'var(--danger)', 
-              color: '#fff', 
-              borderRadius: '12px', 
-              padding: '2px 6px', 
-              fontSize: '0.7rem', 
-              fontWeight: 'bold',
-              marginLeft: '4px' 
-            }}>
-              {freezeCount}
-            </span>
-          )}
+        <button 
+          className="btn" 
+          onClick={onCourtOrderToggle}
+          style={{ 
+            borderColor: isCourtOrderActive ? 'var(--secondary)' : 'var(--border)',
+            boxShadow: isCourtOrderActive ? '0 0 15px var(--secondary-glow)' : 'none',
+            color: isCourtOrderActive ? 'var(--secondary)' : 'var(--text-primary)'
+          }}>
+          <Sparkles size={16} />
+          <span>{isCourtOrderActive ? 'Unfreeze Chain' : 'Court Order Freeze'}</span>
         </button>
-        <div className="btn" style={{ borderColor: 'var(--secondary)', cursor: 'default' }}>
-          <Database size={18} color="var(--secondary)" />
-          <span style={{ color: 'var(--secondary)' }}>Dataset Connected</span>
-        </div>
-        <div className="btn">
-          <Activity size={18} color="var(--success)" />
-          <span>System Live</span>
-        </div>
-        <button className="btn" style={{ position: 'relative' }}>
-          <Bell size={18} />
-          <div style={{ 
-            position: 'absolute', 
-            top: '8px', 
-            right: '12px', 
-            width: '6px', 
-            height: '6px', 
-            background: 'var(--primary)', 
-            borderRadius: '50%' 
-          }}></div>
+        <button 
+          className="btn" 
+          style={{ 
+            borderColor: '#8a2be2', 
+            boxShadow: '0 0 15px rgba(138,43,226,0.3)',
+            color: '#8a2be2'
+          }}>
+          <Zap size={16} />
+          <span>Connect Gemini Live</span>
+        </button>
+        <button 
+          className="btn btn-primary" 
+          onClick={onExecuteScan}
+          disabled={isScanning}
+          style={{ background: isScanning ? 'var(--text-muted)' : 'var(--primary)' }}>
+          <Sparkles size={16} />
+          <span>{isScanning ? 'Scanning...' : 'Execute Scan'}</span>
         </button>
       </div>
     </header>
